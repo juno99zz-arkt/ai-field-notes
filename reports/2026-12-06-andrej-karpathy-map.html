@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI의 최전선, 안드레 카파시 완벽 가이드 : 바이브 코딩, LLM Wiki, 그리고 앤트로픽 | AI Field Notes Note No.02</title>
+<meta name="description" content="바이브 코딩, 소프트웨어 3.0, 에이전틱 엔지니어링, LLM Wiki, HackerTube, AI 4단계 계층론, 그리고 앤트로픽의 '최종 보스전'. 안드레 카파시의 2025~2026년을 그림과 비유로 따라가 본 기록입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F4EF; --surface: #FFFFFF; --ink: #15191E; --muted: #5B636D; --line: #E2DED5;
+    --accent: #0B6E6E; --accent-soft: #DCEEEC; --warn: #9A5B00; --warn-soft: #F6EAD6; --risk: #A23B3B; --risk-soft: #F5E1E1;
+    --rag: #0B6E6E; --rag-soft: #DCEEEC; --graph: #B4690E; --graph-soft: #F7E8D3; --wiki: #33557F; --wiki-soft: #E3E9F1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0F1417; --surface: #161D21; --ink: #E9EEF0; --muted: #94A1A8; --line: #253036;
+      --accent: #5CC8C2; --accent-soft: #15302F; --warn: #E8B15A; --warn-soft: #2D2416; --risk: #EC8B8B; --risk-soft: #321C1E;
+      --rag: #5CC8C2; --rag-soft: #15302F; --graph: #E8B15A; --graph-soft: #2D2416; --wiki: #9DB5D6; --wiki-soft: #1B2532;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0F1417; --surface: #161D21; --ink: #E9EEF0; --muted: #94A1A8; --line: #253036;
+    --accent: #5CC8C2; --accent-soft: #15302F; --warn: #E8B15A; --warn-soft: #2D2416; --risk: #EC8B8B; --risk-soft: #321C1E;
+    --rag: #5CC8C2; --rag-soft: #15302F; --graph: #E8B15A; --graph-soft: #2D2416; --wiki: #9DB5D6; --wiki-soft: #1B2532;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Noto Sans KR', -apple-system, sans-serif;
+         font-size: 17px; line-height: 1.8; word-break: keep-all; overflow-wrap: break-word; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+  a { color: var(--accent); }
+  .nav { padding: 16px 0; font-size: 13px; }
+  .nav a { text-decoration: none; }
+  .kicker { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--accent); margin-top: 16px; }
+  h1 { font-family: 'Noto Sans KR', sans-serif; font-weight: 800; font-size: clamp(28px, 5.4vw, 42px); line-height: 1.3; margin: 8px 0 16px; letter-spacing: -0.03em; }
+  h1 .sub { display: block; margin-top: 12px; font-size: .52em; font-weight: 400; letter-spacing: -0.01em; line-height: 1.5; color: var(--muted); }
+  .lede { font-size: 19px; color: var(--muted); margin: 0 0 16px; }
+  .info { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; color: var(--muted); padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+  .info b { color: var(--ink); font-weight: 500; }
+  h2 { font-family: 'Noto Sans KR', sans-serif; font-weight: 700; font-size: 25px; margin: 64px 0 16px; line-height: 1.4; letter-spacing: -0.02em; }
+  h2 .num { font-family: 'Noto Sans KR', sans-serif; font-weight: 700; letter-spacing: .04em; font-size: 14px; color: var(--accent); display: block; margin-bottom: 2px; }
+  h3 { font-size: 18px; font-weight: 600; margin: 32px 0 8px; }
+  b, strong { font-weight: 600; }
+  code { font-family: 'JetBrains Mono', monospace; font-size: .86em; background: var(--line); border-radius: 4px; padding: 1px 5px; }
+  p { margin: 0 0 16px; }
+  small, .note { font-size: 13px; color: var(--muted); }
+  .analogy { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin: 16px 0; }
+  .analogy .label { font-size: 13px; font-weight: 600; color: var(--accent); display: block; margin-bottom: 4px; }
+  .analogy p:last-child { margin-bottom: 0; }
+  figure { margin: 24px 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  figure svg { width: 100%; height: auto; display: block; overflow: visible; }
+  figcaption { font-size: 13px; color: var(--muted); margin-top: 12px; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 13px; color: var(--muted); font-weight: 500; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 6px; padding: 1px 8px; white-space: nowrap; }
+  .tag.fact { background: var(--accent-soft); color: var(--accent); }
+  .tag.claim { background: var(--warn-soft); color: var(--warn); }
+  .tag.guess { background: var(--risk-soft); color: var(--risk); }
+  dl.glossary dt { font-weight: 600; margin-top: 12px; }
+  dl.glossary dd { margin: 2px 0 0; color: var(--muted); }
+  ol.src { font-size: 14px; padding-left: 20px; }
+  footer { margin: 64px 0 0; padding: 24px 0 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+
+  /* 공통 부품 */
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 16px 0; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .card h4 { margin: 0 0 4px; font-size: 16px; font-weight: 600; }
+  .card p { margin: 0; font-size: 15px; color: var(--muted); }
+  .card .tagline { font-size: 13px; font-weight: 600; }
+  .card .tagline::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: currentColor; margin-right: 8px; vertical-align: 1px; }
+  .m-rag { color: var(--rag); } .m-graph { color: var(--graph); } .m-wiki { color: var(--wiki); } .m-risk { color: var(--risk); } .m-ink { color: var(--ink); }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+  .btn { font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+         border-radius: 8px; padding: 8px 16px; line-height: 1.5; cursor: pointer; transition: background-color .15s cubic-bezier(.22,1,.36,1), border-color .15s cubic-bezier(.22,1,.36,1), color .15s; }
+  .btn:active { transform: scale(.98); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .btn:hover { border-color: var(--muted); }
+  .btn[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .hint { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+  .answer { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; font-size: 15px; min-height: 60px; }
+
+  /* 인용 */
+  .quote { margin: 24px 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--accent); }
+  .quote p { font-family: 'Noto Sans KR', sans-serif; font-weight: 500; font-size: 20px; line-height: 1.6; margin: 0; letter-spacing: -0.01em; }
+  .quote .en { display: block; font-size: 13px; color: var(--muted); margin-top: 8px; font-style: italic; }
+  .quote .who { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .quote.wiki { border-color: var(--wiki); } .quote.graph { border-color: var(--graph); } .quote.risk { border-color: var(--risk); }
+
+  /* 등장 모션 */
+  .pop { opacity: 0; transform: scale(.94); transform-box: fill-box; transform-origin: center; }
+  .in .pop { animation: pop .45s cubic-bezier(.22,1,.36,1) forwards; animation-delay: var(--d, 0s); }
+  @keyframes pop { to { opacity: 1; transform: scale(1); } }
+  .rise { opacity: 0; transform: translateY(8px); }
+  .in .rise { animation: rise .45s cubic-bezier(.22,1,.36,1) forwards; animation-delay: var(--d, 0s); }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .in .draw { animation: draw 1.6s cubic-bezier(.22,1,.36,1) forwards; animation-delay: var(--d, 0s); }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .big { font-family: 'Noto Sans KR', sans-serif; font-weight: 700; font-size: 32px; color: var(--ink); line-height: 1.2; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+
+  /* 01 두 갈래 이력 */
+  .lanes-legend { display: flex; gap: 16px; font-size: 13px; color: var(--muted); margin-top: 8px; flex-wrap: wrap; }
+  .lanes-legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+
+  /* 01 두 장면 한 사람 */
+  .duo .label { font-size: 13px; font-weight: 600; color: var(--accent); display: block; margin-bottom: 8px; }
+  .duo .duo-text { margin: 12px 0 0; }
+  .duo-art { position: relative; border-radius: 10px; overflow: hidden; }
+  .duo-img { display: block; width: 100%; height: auto; opacity: 0; transform: scale(1.03); transition: opacity .9s cubic-bezier(.22,1,.36,1), transform 1.6s cubic-bezier(.22,1,.36,1); }
+  .duo.in .duo-img { opacity: 1; transform: none; }
+  .duo-path { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s 1.2s; }
+  .duo.in .duo-path { opacity: 1; }
+  .duo-same { position: absolute; left: 34%; top: 2%; transform: translate(-50%, -6px); font-size: clamp(11px, 1.8vw, 14px); font-weight: 700; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; opacity: 0; transition: opacity .5s .9s, transform .5s .9s cubic-bezier(.22,1,.36,1); }
+  .duo.in .duo-same { opacity: 1; transform: translate(-50%, 0); }
+  .duo-cap { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; text-align: center; }
+  .duo-cap b { display: block; font-size: 16px; font-weight: 700; }
+  .duo-cap span { font-size: 13px; font-weight: 600; }
+
+  /* 02 1.0/2.0/3.0 */
+  .ver { display: grid; gap: 10px; }
+  .ver .who { font-size: 13px; color: var(--muted); }
+  .codebox { font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.7; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; white-space: pre; overflow-x: auto; min-height: 118px; }
+  .wgrid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; min-height: 118px; }
+  .wgrid span { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-align: center; border-radius: 4px; padding: 3px 0; background: var(--wiki-soft); color: var(--wiki); opacity: 0; animation: rise .35s ease-out forwards; animation-delay: var(--d); }
+  .say { display: flex; gap: 12px; align-items: flex-start; min-height: 118px; }
+  .say .face { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--accent-soft); border: 2px solid var(--accent); display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--accent); }
+  .say .bub { background: var(--accent-soft); border-radius: 4px 14px 14px 14px; padding: 12px 14px; font-size: 16px; }
+  .say .bub .typed { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; max-width: 0; animation: typew 2.2s steps(30) forwards; }
+  @keyframes typew { to { max-width: 100%; } }
+  @media (max-width: 520px) { .say .bub .typed { white-space: normal; max-width: none; animation: none; } }
+
+
+  /* 02 데모 vs 제품 */
+  .runs { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 12px; }
+  .run { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line); background: var(--bg); transition: background-color .25s, border-color .25s, transform .25s; font-family: 'Noto Sans KR', sans-serif; font-weight: 700; font-size: 10.5px; display: grid; place-items: center; color: var(--muted); }
+  .run.ok { background: var(--accent); border-color: var(--accent); color: var(--bg); transform: scale(1.06); }
+  .run.ng { background: var(--risk); border-color: var(--risk); color: var(--bg); transform: scale(1.06); }
+  .verdict { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .verdict .card { font-family: 'JetBrains Mono', monospace; font-size: 14px; }
+  .verdict .card .v { font-size: 20px; font-weight: 500; }
+  .v.t { color: var(--accent); } .v.f { color: var(--risk); }
+
+  /* 03 1년 네 장면 */
+  .tl { position: relative; padding-left: 30px; margin: 16px 0; }
+  .tl::before { content: ""; position: absolute; left: 10px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+  .tl .st { position: relative; margin-bottom: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+  .tl .st::before { content: ""; position: absolute; left: -26px; top: 18px; width: 12px; height: 12px; border-radius: 50%; background: var(--c, var(--accent)); border: 2px solid var(--bg); }
+  .tl .when { font-family: 'Noto Sans KR', sans-serif; font-weight: 700; font-size: 12.5px; color: var(--c, var(--accent)); }
+  .tl h4 { margin: 2px 0 4px; font-size: 16px; }
+  .tl p { margin: 0; font-size: 15px; color: var(--muted); }
+  .tl .mood { float: right; font-size: 12px; font-weight: 600; border-radius: 6px; padding: 1px 8px; background: var(--bg); color: var(--c); border: 1px solid var(--line); }
+
+  /* 03 바닥과 천장 */
+  .room { transition: transform 1.6s cubic-bezier(.22,1,.36,1) .4s; transform: translateY(var(--from)); }
+  .grow { transition: transform 1.6s cubic-bezier(.22,1,.36,1) .4s; transform-box: fill-box; transform-origin: center; transform: translateY(45px) scaleY(.478); }
+  .in .room, .in .grow { transform: none; }
+
+  /* 04 autoresearch 카운터 */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 12px 0; }
+  .stats .card .lab { font-size: 13px; color: var(--muted); }
+  .stats .big { display: flex; align-items: baseline; gap: 4px; margin-bottom: 6px; line-height: 1; }
+  .stats .big .count { font-family: 'Noto Sans KR', sans-serif; font-size: 48px; font-weight: 800; color: var(--rag); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .stats .big .unit { font-family: 'Noto Sans KR', sans-serif; font-size: 15px; font-weight: 600; color: var(--muted); }
+  .stats .big .unit.pre { margin-right: 2px; }
+
+  /* 05 위키 층과 칩 */
+  .stack { display: grid; gap: 8px; }
+  .layer { display: grid; grid-template-columns: 70px 1fr; gap: 12px; align-items: center; border-radius: 10px; padding: 12px; border: 1px solid var(--line); background: var(--surface);
+           opacity: 0; transform: translateY(-12px); }
+  .in .layer { animation: drop .5s cubic-bezier(.22,1,.36,1) forwards; animation-delay: var(--d); }
+  @keyframes drop { to { opacity: 1; transform: none; } }
+  .layer .lv { font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 13px; text-align: center; border-radius: 6px; padding: 4px 0; color: var(--bg); }
+  .layer b { display: block; font-size: 15px; }
+  .layer span { font-size: 13px; color: var(--muted); }
+  .notice { display: flex; gap: 8px; align-items: center; font-size: 14px; border: 1px dashed var(--wiki); border-radius: 10px; padding: 8px 12px;
+            opacity: 0; transform: translateY(-8px); transition: opacity .3s cubic-bezier(.22,1,.36,1), transform .3s cubic-bezier(.22,1,.36,1); }
+  .notice.show { opacity: 1; transform: none; }
+  .pages { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chip { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; border: 1px solid var(--line); border-radius: 8px; padding: 4px 12px; background: var(--bg); transition: border-color .3s, background-color .3s; }
+  .chip .st { font-family: 'Noto Sans KR', sans-serif; font-weight: 600; margin-left: 8px; }
+  .chip.new { border-color: var(--accent); background: var(--accent-soft); } .chip.new .st { color: var(--accent); }
+  .chip.upd { border-color: var(--wiki); background: var(--wiki-soft); } .chip.upd .st { color: var(--wiki); }
+  .chip.cf { border-color: var(--warn); background: var(--warn-soft); } .chip.cf .st { color: var(--warn); }
+
+  /* 06 깔때기 */
+  .fun { display: grid; gap: 10px; }
+  .fun .row { display: grid; grid-template-columns: 128px 1fr; gap: 12px; align-items: center; }
+  .fun .row .lab { font-size: 13px; color: var(--muted); line-height: 1.4; }
+  .fun .row .lab b .u { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .fun .row .lab b { display: block; color: var(--ink); font-family: 'Noto Sans KR', sans-serif; font-weight: 800; font-variant-numeric: tabular-nums; font-size: 21px; letter-spacing: -0.01em; line-height: 1.3; }
+  .fun .bar { height: 18px; border-radius: 4px; width: 0; background: var(--graph); transition: width 1.3s cubic-bezier(.22,1,.36,1); transition-delay: var(--d); }
+  .in .fun .bar { width: var(--w); }
+
+  /* 07 4단계 깔때기 */
+  .funnel-wrap { border-radius: 12px; overflow: hidden; }
+  #funnel .tier { opacity: 0; transition: opacity .6s cubic-bezier(.22,1,.36,1) var(--d, 0s); }
+  .funnel-wrap.in #funnel .tier { opacity: 1; }
+  .funnel-wrap.in #funnel[class] .tier { transition-delay: 0s; }
+  .funnel-wrap.in #funnel.f1 .tier:not(.t1), .funnel-wrap.in #funnel.f2 .tier:not(.t2), .funnel-wrap.in #funnel.f3 .tier:not(.t3), .funnel-wrap.in #funnel.f4 .tier:not(.t4) { opacity: .22; }
+  #funnel .flow path { stroke-dasharray: 4 6; animation: fflow 1.6s linear infinite; }
+  @keyframes fflow { to { stroke-dashoffset: -20; } }
+
+  /* 08 사전학습 막대 */
+  .school { display: grid; gap: 10px; }
+  .school .row { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center; font-size: 14px; }
+  .school .bar { height: 26px; border-radius: 6px; display: flex; align-items: center; padding: 0 10px; font-size: 12px; font-weight: 600; color: var(--bg); width: 0; overflow: hidden; white-space: nowrap; transition: width 1.3s cubic-bezier(.22,1,.36,1); transition-delay: var(--d); }
+  .in .school .bar { width: var(--w); }
+
+  @media (max-width: 520px) {
+    .fun .row { grid-template-columns: 96px 1fr; }
+    .school .row { grid-template-columns: 1fr; gap: 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; animation-delay: 0s !important; transition-delay: 0s !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav"><a href="../">← AI Field Notes</a></div>
+
+  <div class="kicker">AI Field Notes · Note No.02 · 2026-12-06 · 인물·흐름</div>
+  <h1>AI의 최전선, 안드레 카파시 완벽 가이드<span class="sub">바이브 코딩, LLM Wiki, 그리고 앤트로픽</span></h1>
+  <p class="lede">바이브 코딩, 에이전트, 사전학습. 매일 쏟아지는 AI 용어들은 사실 한 사람의 지난 2년을 따라가면 한 줄로 이어집니다. OpenAI 창립 멤버이자 테슬라 AI 총괄이었던 안드레 카파시가 던진 말과 만든 것을 순서대로 놓고, 그림으로 따라가 봤습니다.</p>
+  <div class="info">
+    <span>난이도 <b>●○○</b></span>
+    <span>읽는 시간 <b>15분</b></span>
+    <span>기준 시점 <b>2026-12-06</b></span>
+  </div>
+
+  <!-- 노선도 -->
+  <figure class="reveal" aria-label="카파시의 2025~2026년 노선도">
+    <svg viewBox="0 0 360 150" role="img" aria-label="2025년 2월 바이브 코딩부터 2026년 10월 HackerTube와 4단계 계층론까지 일곱 개 역을 지나는 노선도">
+      <g font-family="Noto Sans KR, sans-serif">
+        <path id="rt" d="M20 85 L340 85" stroke="var(--line)" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <path d="M20 85 L340 85" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" fill="none" class="draw" pathLength="1" style="--d:.2s"/>
+        <!-- 1 -->
+        <g class="pop" style="--d:.2s"><circle cx="20" cy="85" r="7" fill="var(--surface)" stroke="var(--rag)" stroke-width="3"/>
+          <text x="12" y="44" font-size="9" fill="var(--muted)" font-family="Noto Sans KR, sans-serif" font-weight="500">2025.02</text>
+          <text x="12" y="58" font-size="11" font-weight="600" fill="var(--rag)">바이브 코딩</text></g>
+        <!-- 2 -->
+        <g class="pop" style="--d:.4s"><circle cx="73" cy="85" r="7" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/>
+          <text x="73" y="114" text-anchor="middle" font-size="9" fill="var(--muted)" font-family="Noto Sans KR, sans-serif" font-weight="500">2025.06</text>
+          <text x="73" y="128" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">소프트웨어 3.0</text></g>
+        <!-- 3 -->
+        <g class="pop" style="--d:.6s"><circle cx="126" cy="85" r="7" fill="var(--surface)" stroke="var(--rag)" stroke-width="3"/>
+          <text x="126" y="30" text-anchor="middle" font-size="9" fill="var(--muted)" font-family="Noto Sans KR, sans-serif" font-weight="500">2026.02</text>
+          <text x="126" y="44" text-anchor="middle" font-size="11" font-weight="600" fill="var(--rag)">에이전틱</text>
+          <text x="126" y="58" text-anchor="middle" font-size="11" font-weight="600" fill="var(--rag)">엔지니어링</text></g>
+        <!-- 4 -->
+        <g class="pop" style="--d:.8s"><circle cx="180" cy="85" r="7" fill="var(--surface)" stroke="var(--rag)" stroke-width="3"/>
+          <text x="180" y="114" text-anchor="middle" font-size="9" fill="var(--muted)" font-family="Noto Sans KR, sans-serif" font-weight="500">2026.03</text>
+          <text x="180" y="128" text-anchor="middle" font-size="11" font-weight="600" fill="var(--rag)">autoresearch</text></g>
+        <!-- 5 -->
+        <g class="pop" style="--d:1s"><circle cx="233" cy="85" r="7" fill="var(--surface)" stroke="var(--wiki)" stroke-width="3"/>
+          <text x="233" y="44" text-anchor="middle" font-size="9" fill="var(--muted)" font-family="Noto Sans KR, sans-serif" font-weight="500">2026.04</text>
+          <text x="233" y="58" text-anchor="middle" font-size="11" font-weight="600" fill="var(--wiki)">LLM Wiki</text></g>
+        <!-- 6 -->
+        <g class="pop" style="--d:1.2s"><circle cx="286" cy="85" r="7" fill="var(--surface)" stroke="var(--risk)" stroke-width="3"/>
+          <text x="286" y="114" text-anchor="middle" font-size="9" fill="var(--muted)" font-family="Noto Sans KR, sans-serif" font-weight="500">2026.05</text>
+          <text x="286" y="128" text-anchor="middle" font-size="11" font-weight="600" fill="var(--risk)">앤트로픽 합류</text></g>
+        <!-- 7 -->
+        <g class="pop" style="--d:1.4s"><circle cx="340" cy="85" r="7" fill="var(--surface)" stroke="var(--graph)" stroke-width="3"/>
+          <text x="348" y="30" text-anchor="end" font-size="9" fill="var(--muted)" font-family="Noto Sans KR, sans-serif" font-weight="500">2026.10</text>
+          <text x="348" y="44" text-anchor="end" font-size="11" font-weight="600" fill="var(--graph)">4단계 계층론</text>
+          <text x="348" y="58" text-anchor="end" font-size="11" font-weight="600" fill="var(--graph)">HackerTube</text></g>
+        <circle r="5" fill="var(--accent)"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#rt"/></animateMotion></circle>
+      </g>
+    </svg>
+    <figcaption><span class="m-ink">●</span> 선언 &nbsp; <span class="m-rag">●</span> 만드는 법 &nbsp; <span class="m-wiki">●</span> 아는 법 &nbsp; <span class="m-graph">●</span> 보는 법·현실 &nbsp; <span class="m-risk">●</span> 지금 하는 일. 이 글은 이 노선을 '판이 바뀌었다 → 만드는 법 → 아는 법 → 보는 법 → 현실 → 지금' 순서로 탑니다.</figcaption>
+  </figure>
+
+  <!-- 01 -->
+  <h2><span class="num">01</span>F1 엔진 설계자이자, 동네 차고의 선생님</h2>
+  <p>AI 업계에 천재는 많지만 카파시의 자리는 조금 특별합니다. 가장 앞선 연구 현장에서 직접 AI를 만들어 온 사람이면서, 그 원리를 누구보다 쉽게 풀어 주는 사람이기 때문입니다.</p>
+  <figure class="reveal duo" aria-label="F1 엔진을 설계하는 수석 엔지니어와 동네 차고에서 미니카를 분해해 가르치는 선생님, 같은 한 사람의 두 장면">
+    <span class="label">이렇게 생각해 보면</span>
+    <div class="duo-art">
+      <img class="duo-img" src="2026-12-06-karpathy-f1-garage.jpg" width="1586" height="992" alt="왼쪽에서는 헤드셋을 쓴 엔지니어가 엔진 설계도를 가리키고 그 아래 F1 머신이 있다. 오른쪽에서는 같은 사람이 동네 차고 작업대에서 분해한 미니카를 아이 세 명에게 보여 준다. 두 사람의 머리를 점선 호가 잇는다.">
+      <svg class="duo-path" viewBox="0 0 1586 992" aria-hidden="true">
+        <path id="sameimg" d="M195 285 C 300 -20, 780 -20, 905 322" fill="none" stroke="none"/>
+        <circle r="11" fill="var(--ink)"><animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"><mpath href="#sameimg"/></animateMotion></circle>
+      </svg>
+      <span class="duo-same">같은 사람</span>
+    </div>
+    <div class="duo-cap">
+      <div class="rise" style="--d:.5s"><b>F1 팀 수석 엔지니어</b><span class="m-rag">연구·현장</span></div>
+      <div class="rise" style="--d:.7s"><b>동네 차고 주말 선생님</b><span class="m-wiki">교육·공개</span></div>
+    </div>
+    <p class="duo-text">최첨단 F1 머신의 엔진을 직접 설계하는 수석 엔지니어가, 주말마다 동네 차고에 모인 초보자들에게 미니카를 분해하며 엔진 원리를 설명해 주는 모습. 카파시의 이력은 이 두 장면을 오간 궤적입니다.</p>
+    <figcaption>그림: OpenAI Codex 모델로 생성</figcaption>
+  </figure>
+
+  <figure class="reveal" aria-label="연구·현장과 교육·공개를 오간 이력">
+    <svg viewBox="0 0 360 165" role="img" aria-label="큐브 유튜버, CS231n, OpenAI 창립, 테슬라, OpenAI 복귀, 유레카 랩스, nanochat, 앤트로픽으로 위아래 두 줄을 오가는 지그재그 선">
+      <g font-family="Noto Sans KR, sans-serif" font-size="10">
+        <line x1="0" y1="45" x2="360" y2="45" stroke="var(--line)" stroke-dasharray="3 4"/>
+        <line x1="0" y1="115" x2="360" y2="115" stroke="var(--line)" stroke-dasharray="3 4"/>
+        <path id="zz" d="M30 115 L85 115 L110 45 L175 45 L240 45 L272 115 L328 115 L345 45" fill="none" stroke="var(--muted)" stroke-width="2" class="draw" pathLength="1" style="--d:.1s"/>
+        <g class="pop" style="--d:.2s"><circle cx="30" cy="115" r="6" fill="var(--wiki)"/><text x="30" y="137" text-anchor="middle" fill="var(--muted)" font-size="9">2000년대 후반</text><text x="30" y="151" text-anchor="middle" fill="var(--ink)" font-weight="600">큐브 유튜버</text></g>
+        <g class="pop" style="--d:.35s"><circle cx="85" cy="115" r="6" fill="var(--wiki)"/><text x="85" y="137" text-anchor="middle" fill="var(--muted)" font-size="9">2015</text><text x="85" y="151" text-anchor="middle" fill="var(--ink)" font-weight="600">CS231n</text></g>
+        <g class="pop" style="--d:.5s"><circle cx="110" cy="45" r="6" fill="var(--accent)"/><text x="110" y="20" text-anchor="middle" fill="var(--muted)" font-size="9">2015</text><text x="110" y="33" text-anchor="middle" fill="var(--ink)" font-weight="600">OpenAI 창립</text></g>
+        <g class="pop" style="--d:.65s"><circle cx="175" cy="45" r="6" fill="var(--accent)"/><text x="175" y="20" text-anchor="middle" fill="var(--muted)" font-size="9">2017~2022</text><text x="175" y="33" text-anchor="middle" fill="var(--ink)" font-weight="600">테슬라 AI 총괄</text></g>
+        <g class="pop" style="--d:.8s"><circle cx="240" cy="45" r="6" fill="var(--accent)"/><text x="240" y="20" text-anchor="middle" fill="var(--muted)" font-size="9">2023</text><text x="240" y="33" text-anchor="middle" fill="var(--ink)" font-weight="600">OpenAI 복귀</text></g>
+        <g class="pop" style="--d:.95s"><circle cx="272" cy="115" r="6" fill="var(--wiki)"/><text x="272" y="137" text-anchor="middle" fill="var(--muted)" font-size="9">2024</text><text x="272" y="151" text-anchor="middle" fill="var(--ink)" font-weight="600">유레카 랩스</text></g>
+        <g class="pop" style="--d:1.1s"><circle cx="328" cy="115" r="6" fill="var(--wiki)"/><text x="328" y="137" text-anchor="middle" fill="var(--muted)" font-size="9">2025~2026</text><text x="328" y="151" text-anchor="middle" fill="var(--ink)" font-weight="600">nanochat 등</text></g>
+        <g class="pop" style="--d:1.25s"><circle cx="345" cy="45" r="7" fill="var(--risk)"/><text x="352" y="20" text-anchor="end" fill="var(--muted)" font-size="9">2026.05~</text><text x="352" y="33" text-anchor="end" fill="var(--risk)" font-weight="600">앤트로픽</text></g>
+        <circle r="4" fill="var(--ink)"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#zz"/></animateMotion></circle>
+      </g>
+    </svg>
+    <div class="lanes-legend"><span style="--c: var(--accent)">위 줄: 연구·현장</span><span style="--c: var(--wiki)">아래 줄: 교육·공개</span></div>
+    <figcaption>루빅스 큐브 해법 영상(<code>badmephisto</code>), 스탠퍼드 딥러닝 강의 CS231n, 거대한 AI를 짧은 코드로 해부해 공개한 <code>micrograd</code>·<code>nanoGPT</code>·<code>nanochat</code>·<code>microGPT</code>까지. 현장과 교육을 번갈아 오갔습니다.</figcaption>
+  </figure>
+  <p>사람들이 그의 X(옛 트위터) 글 한 줄에 열광하는 이유는 단순합니다. <b>직접 만들어 본 사람이라 과장이 적고</b>, 업계가 막연히 느끼던 변화를 <b>누구나 알아듣는 한 단어와 손에 잡히는 실험</b>으로 보여 주기 때문입니다.</p>
+
+  <!-- 02 -->
+  <h2><span class="num">02</span>소프트웨어 3.0, 말이 곧 프로그램이 됐다</h2>
+  <p>2025년 6월, 카파시는 Y Combinator의 'AI Startup School' 무대에서 소프트웨어가 또 한 번 근본적으로 바뀌고 있다고 말했습니다. 그는 소프트웨어를 세 세대로 나눕니다. 요리로 비유하면 이해가 쉽습니다. 아래 버튼을 눌러 같은 요리를 세 가지 방식으로 '프로그래밍'해 보세요.</p>
+
+  <figure>
+    <div class="btns" id="verbtns" role="group" aria-label="소프트웨어 세대 고르기">
+      <button class="btn" data-v="0" aria-pressed="true">1.0 · 명시적 코드</button>
+      <button class="btn" data-v="1" aria-pressed="false">2.0 · 신경망 가중치</button>
+      <button class="btn" data-v="2" aria-pressed="false">3.0 · 자연어 + LLM</button>
+    </div>
+    <div class="ver">
+      <div class="who" id="verwho"></div>
+      <div id="verbody"></div>
+      <div class="note" id="vernote"></div>
+    </div>
+  </figure>
+
+  <p>이 강연에서 초심자가 꼭 기억할 장면이 세 개 있습니다.</p>
+
+  <h3>① 들쭉날쭉한 지능: 천재와 초보가 한 몸에</h3>
+  <p>카파시는 LLM이 어떤 분야에서는 초인적인데, 사람이라면 절대 하지 않을 실수도 한다고 짚었습니다. 그는 이것을 <b>들쭉날쭉한 지능(Jagged Intelligence)</b>이라고 부릅니다.</p>
+  <figure class="reveal" aria-label="들쭉날쭉한 지능 그래프">
+    <svg viewBox="0 0 360 200" role="img" aria-label="사람 평균선 위아래로 크게 오르내리는 능력 곡선. 코드 리팩터링·수학·취약점 찾기는 높고, 9.11과 9.9 비교, 세차장 질문, strawberry 글자 세기는 낮다">
+      <g font-family="Noto Sans KR, sans-serif" font-size="10">
+        <line x1="0" y1="100" x2="360" y2="100" stroke="var(--muted)" stroke-dasharray="4 4"/>
+        <text x="2" y="114" fill="var(--muted)" font-size="9">사람 평균</text>
+        <path d="M6 100 L30 30 L88 160 L150 36 L212 165 L278 30 L338 150 L356 100" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" class="draw" pathLength="1" style="--d:.2s"/>
+        <g class="pop" style="--d:.6s"><circle cx="30" cy="30" r="5" fill="var(--accent)"/><text x="12" y="18" fill="var(--accent)" font-weight="600">거대한 코드 리팩터링</text></g>
+        <g class="pop" style="--d:.8s"><circle cx="88" cy="160" r="5" fill="var(--risk)"/><text x="88" y="180" text-anchor="middle" fill="var(--risk)" font-weight="600">"9.11 &gt; 9.9"라고 우김</text></g>
+        <g class="pop" style="--d:1s"><circle cx="150" cy="36" r="5" fill="var(--accent)"/><text x="150" y="24" text-anchor="middle" fill="var(--accent)" font-weight="600">어려운 수학</text></g>
+        <g class="pop" style="--d:1.2s"><circle cx="212" cy="165" r="5" fill="var(--risk)"/><text x="212" y="185" text-anchor="middle" fill="var(--risk)" font-weight="600">"세차장 50m, 걸어가세요"</text></g>
+        <g class="pop" style="--d:1.4s"><circle cx="278" cy="30" r="5" fill="var(--accent)"/><text x="278" y="18" text-anchor="middle" fill="var(--accent)" font-weight="600">보안 취약점 찾기</text></g>
+        <g class="pop" style="--d:1.6s"><circle cx="338" cy="150" r="5" fill="var(--risk)"/><text x="356" y="135" text-anchor="end" fill="var(--risk)" font-weight="600">strawberry의 R 개수</text></g>
+      </g>
+    </svg>
+    <figcaption>9.11·strawberry는 2025년 YC 강연, '세차장까지 50m인데 차를 몰까 걸을까' 질문에 걸어가라고 답하는 예시는 2026년 4월 Sequoia 대담에서 그가 든 예입니다. 높낮이는 원리를 보여 주는 그림이며 측정값이 아닙니다.</figcaption>
+  </figure>
+  <p>그래서 그는 "이 AI는 똑똑한가?"보다 "<b>내 일이 이 AI가 잘하는 구간에 있는가?</b>"를 먼저 물어야 한다고 말합니다. 그 구간을 가르는 가장 큰 기준은 <b>결과를 검증할 수 있느냐</b>입니다. 코드는 돌려 보면 맞는지 알 수 있고, 수학은 답을 확인할 수 있으니 AI가 가장 빨리 늘었습니다.</p>
+
+  <h3>② 아이언맨 슈트: 로봇이 아니라 입는 장비</h3>
+  <p>AI를 사람을 대체하는 로봇으로만 보지 말고, <b>입은 사람의 힘을 키워 주면서 필요하면 혼자서도 움직이는 슈트</b>로 보라는 비유입니다. 그래서 좋은 AI 제품에는 AI에게 맡기는 정도를 상황에 따라 조절하는 <b>자율성 슬라이더</b>가 있어야 한다고 했습니다. 예를 들어 코딩 도구 Cursor는 다음 몇 글자만 제안하는 자동완성부터, 선택한 부분만 고치기, 파일 하나 고치기, 저장소 전체를 에이전트에게 맡기기까지 단계를 나눠 두었습니다. 일이 복잡하고 위험할수록 덜 맡기면 됩니다.</p>
+  <h3>③ 데모와 제품 사이의 강</h3>
+  <p>카파시는 2013년, 웨이모에서 일하던 친구의 자율주행차를 타고 팔로알토를 30분 동안 단 한 번의 개입 없이 달렸습니다. "자율주행이 코앞이구나" 싶었지만, 12년이 지난 지금도 업계는 자율주행을 완성하는 중입니다. 강연 슬라이드에는 이 교훈이 코드 한 줄로 적혀 있었습니다.</p>
+  <div class="quote"><p>데모는 <code>works.any()</code>, 제품은 <code>works.all()</code>.</p><span class="who">한 번이라도 되면 데모 성공, 언제나 되어야 제품 성공 · 2025 YC 강연 슬라이드</span></div>
+  <figure>
+    <p class="hint">AI 기능을 10번 실행해 봅니다.</p>
+    <div class="btns"><button class="btn" id="runbtn">10번 실행하기</button></div>
+    <div class="runs" id="runs" aria-live="polite"></div>
+    <div class="verdict">
+      <div class="card">데모 판정: works.any()<div class="v" id="vany">?</div></div>
+      <div class="card">제품 판정: works.all()<div class="v" id="vall">?</div></div>
+    </div>
+    <figcaption id="runmsg">9번 성공해도 1번 실패하면 제품으로는 아직입니다. 그래서 지금 만들 것은 화려한 '아이언맨 로봇' 데모가 아니라, 사람이 빠르게 검증하며 쓰는 '아이언맨 슈트' 같은 부분 자율 제품이라는 게 그의 결론입니다.</figcaption>
+  </figure>
+  <p>정리하면, 소프트웨어 3.0 시대의 LLM은 앱 하나가 아니라 새로운 운영체제에 가깝습니다. 그리고 디지털 세계의 사용자는 화면을 보는 사람, API를 부르는 프로그램에 더해 <b>에이전트</b>라는 세 번째 손님이 생겼습니다.</p>
+
+  <!-- 03 -->
+  <h2><span class="num">03</span>바이브 코딩에서 에이전틱 엔지니어링으로</h2>
+  <p>판이 바뀌자 바로 "그럼 이제 코딩은 어떻게 하지?"라는 질문이 쏟아졌습니다. 카파시의 답은 1년 사이에 크게 출렁였습니다. 같은 사람이 남긴 네 장면을 순서대로 보면 흐름이 보입니다.</p>
+
+  <div class="tl reveal">
+    <div class="st rise" style="--c: var(--rag); --d:.0s"><span class="mood">신남</span><div class="when">2025.02 · X 게시물</div><h4>"코드가 있다는 사실조차 잊어라"</h4><p>분위기(vibe)에 몸을 맡기고 말로만 만드는 <b>바이브 코딩</b>. 악보를 못 읽어도 흥얼거림만으로 AI 밴드가 곡을 뽑아 주는 즉흥 합주 같은 방식입니다. 이 말은 Collins 사전의 '2025년 올해의 단어'가 됐습니다.</p></div>
+    <div class="st rise" style="--c: var(--risk); --d:.15s"><span class="mood">회의</span><div class="when">2025.10 · nanochat 공개 직후</div><h4>"거의 전부 손으로 짰다"</h4><p>약 8,000줄짜리 nanochat을 만들며 에이전트를 써 봤지만 "전혀 도움이 안 됐다"고 했고, 업계의 과장을 두고 <b>"그건 슬롭(slop, 저질 양산물)"</b>이라고까지 말했습니다. 이름을 만든 사람이 먼저 브레이크를 밟은 셈입니다.</p></div>
+    <div class="st rise" style="--c: var(--graph); --d:.3s"><span class="mood">반전</span><div class="when">2025.12 · 전환점</div><h4>"12월 전엔 거의 안 됐고, 그 뒤로는 거의 된다"</h4><p>모델이 좋아지면서 에이전트가 길고 큰 작업을 끝까지 해내기 시작했습니다. 그는 이 무렵부터 코드를 거의 직접 치지 않게 됐다고 회고합니다.</p></div>
+    <div class="st rise" style="--c: var(--wiki); --d:.45s"><span class="mood">정리</span><div class="when">2026.02 · 바이브 코딩 1주년 회고</div><h4>새 이름, 에이전틱 엔지니어링</h4><p>"재미있었고, 거의 됐다"던 바이브 코딩과 구분해, 프로들의 새 일하는 방식에 이름을 붙였습니다.</p></div>
+  </div>
+
+  <div class="quote wiki"><p>'에이전틱'인 이유는, 이제 99%의 시간 동안 코드를 직접 쓰지 않는 게 새 기본값이기 때문이다. 당신은 코드를 쓰는 에이전트들을 지휘하고 감독한다. '엔지니어링'인 이유는, 여기에도 예술과 과학, 전문성이 있기 때문이다.</p><span class="en">"agentic" because the new default is that you are not writing the code directly 99% of the time, you are orchestrating agents who do and acting as oversight. "engineering" to emphasize that there is an art &amp; science and expertise to it.</span><span class="who">안드레 카파시, X · 2026년 2월</span></div>
+
+  <div class="analogy">
+    <span class="label">이렇게 생각해 보면</span>
+    <p>개발자는 벽돌을 직접 쌓는 <b>미장공</b>에서, 도면을 그리고 AI 시공팀을 배치하고 안전 검사(테스트)에 최종 서명하는 <b>현장 총괄 감독</b>으로 바뀌었습니다. 목표는 "에이전트의 힘은 빌리되, 소프트웨어 품질은 조금도 양보하지 않는 것"입니다.</p>
+  </div>
+
+  <h3>바닥을 올리는 것과 천장을 올리는 것</h3>
+  <p>두 달 뒤 2026년 4월 Sequoia AI Ascent 대담에서 그는 둘의 관계를 한 문장으로 정리했습니다.</p>
+  <figure class="reveal" aria-label="바닥과 천장이 올라가는 그림">
+    <svg viewBox="0 0 360 190" role="img" aria-label="왼쪽 예전 방은 낮고 좁다. 오른쪽 지금의 방은 바이브 코딩으로 바닥이 조금, 에이전틱 엔지니어링으로 천장이 크게 올라가 할 수 있는 범위가 두 배 넘게 넓어진다">
+      <g font-family="Noto Sans KR, sans-serif" font-size="10.5">
+        <text x="65" y="180" text-anchor="middle" fill="var(--muted)">예전</text>
+        <rect x="20" y="95" width="90" height="55" fill="var(--bg)" stroke="var(--line)"/>
+        <line x1="20" y1="150" x2="110" y2="150" stroke="var(--muted)" stroke-width="4"/>
+        <line x1="20" y1="95" x2="110" y2="95" stroke="var(--muted)" stroke-width="4"/>
+        <text x="65" y="127" text-anchor="middle" fill="var(--muted)" font-size="10">할 수 있는 범위</text>
+        <text x="222" y="180" text-anchor="middle" fill="var(--muted)">지금</text>
+        <rect class="grow" x="160" y="20" width="125" height="115" fill="var(--accent-soft)"/>
+        <rect class="pop" style="--d:1.9s" x="160" y="95" width="125" height="55" fill="none" stroke="var(--muted)" stroke-dasharray="3 3"/>
+        <text class="pop" style="--d:1.9s" x="222" y="146" text-anchor="middle" fill="var(--muted)" font-size="9">예전 범위</text>
+        <text class="pop" style="--d:2.1s" x="222" y="62" text-anchor="middle" fill="var(--accent)" font-weight="600" font-size="12.5">더 넓어진 범위</text>
+        <g class="room" style="--from: 15px"><line x1="160" y1="135" x2="285" y2="135" stroke="var(--rag)" stroke-width="5"/><text x="292" y="133" fill="var(--rag)" font-weight="600">바닥 ↑</text><text x="292" y="146" fill="var(--rag)" font-size="9.5">바이브 코딩</text></g>
+        <g class="room" style="--from: 75px"><line x1="160" y1="20" x2="285" y2="20" stroke="var(--wiki)" stroke-width="5"/><text x="292" y="24" fill="var(--wiki)" font-weight="600">천장 ↑↑</text><text x="292" y="37" fill="var(--wiki)" font-size="9.5">에이전틱</text><text x="292" y="51" fill="var(--wiki)" font-size="9.5">엔지니어링</text></g>
+      </g>
+    </svg>
+    <figcaption>점선은 예전 범위입니다. 바이브 코딩은 누구나 소프트웨어를 만들 수 있게 바닥을 올리고, 에이전틱 엔지니어링은 잘하는 사람이 갈 수 있는 천장을 올립니다. 그는 이 분야를 잘하는 사람은 예전의 '10배 엔지니어'보다 훨씬 더 앞서 나갈 수 있다고 봤습니다.</figcaption>
+  </figure>
+  <div class="quote"><p>바이브 코딩은 바닥을 끌어올리고, 에이전틱 엔지니어링은 천장을 끌어올린다.</p><span class="who">Sequoia AI Ascent 2026 대담</span></div>
+
+  <div class="scroll"><table>
+    <thead><tr><th></th><th>바이브 코딩 (2025)</th><th>에이전틱 엔지니어링 (2026)</th></tr></thead>
+    <tbody>
+      <tr><td><b>코드는 누가</b></td><td>AI가 생성, 사람은 대체로 그대로 수락</td><td>에이전트가 구현, 사람은 설계·지휘·검토</td></tr>
+      <tr><td><b>핵심 태도</b></td><td>"일단 돌아가면 됐지"</td><td>"검증 안 된 코드는 통과 못 해"</td></tr>
+      <tr><td><b>어울리는 곳</b></td><td>아이디어 실험, 일회성 도구</td><td>실제 서비스, 장기 프로젝트, 연구</td></tr>
+    </tbody>
+  </table></div>
+
+
+
+  <!-- 04 -->
+  <h2><span class="num">04</span>autoresearch, 에이전트가 밤새 연구를 돌리다</h2>
+  <p>말로 끝나지 않았습니다. 2026년 3월, 카파시는 약 630줄짜리 저장소 <code>autoresearch</code>를 공개했습니다. 사람은 코드 대신 <code>program.md</code>라는 <b>자연어 연구 지침서</b>만 쓰고, 에이전트가 나머지를 반복합니다.</p>
+  <figure class="reveal" aria-label="autoresearch 반복 고리">
+    <svg viewBox="0 0 360 214" role="img" aria-label="아이디어, 코드 수정, 5분 학습, 좋아졌나 확인을 도는 타원형 고리. 좋아지면 남기고 아니면 버린다">
+      <g font-family="Noto Sans KR, sans-serif" font-size="11">
+        <path id="lp" d="M180 33 A120 72 0 1 1 179.9 33" fill="none" stroke="var(--line)" stroke-width="3"/>
+        <path d="M180 33 A120 72 0 1 1 179.9 33" fill="none" stroke="var(--rag)" stroke-width="3" class="draw" pathLength="1" style="--d:.2s"/>
+        <g class="pop" style="--d:.3s"><rect x="134" y="19" width="92" height="28" rx="7" fill="var(--surface)" stroke="var(--rag)" stroke-width="1.5"/><text x="180" y="37.5" text-anchor="middle" fill="var(--ink)">① 아이디어</text></g>
+        <g class="pop" style="--d:.5s"><rect x="254" y="91" width="92" height="28" rx="7" fill="var(--surface)" stroke="var(--rag)" stroke-width="1.5"/><text x="300" y="109.5" text-anchor="middle" fill="var(--ink)">② 코드 수정</text></g>
+        <g class="pop" style="--d:.7s"><rect x="134" y="163" width="92" height="28" rx="7" fill="var(--surface)" stroke="var(--rag)" stroke-width="1.5"/><text x="180" y="181.5" text-anchor="middle" fill="var(--ink)">③ 5분 학습</text></g>
+        <g class="pop" style="--d:.9s"><rect x="14" y="91" width="92" height="28" rx="7" fill="var(--surface)" stroke="var(--rag)" stroke-width="1.5"/><text x="60" y="109.5" text-anchor="middle" fill="var(--ink)">④ 좋아졌나?</text></g>
+        <g class="pop" style="--d:1.1s">
+          <rect x="6" y="36" width="82" height="20" rx="10" fill="var(--accent-soft)"/><text x="47" y="50" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="600">좋아지면 남기기</text>
+          <rect x="6" y="155" width="72" height="20" rx="10" fill="var(--risk-soft)"/><text x="42" y="169" text-anchor="middle" fill="var(--risk)" font-size="10" font-weight="600">아니면 버리기</text>
+        </g>
+        <text x="180" y="101" text-anchor="middle" fill="var(--muted)" font-size="10.5">밤새 반복</text>
+        <text x="180" y="117" text-anchor="middle" fill="var(--muted)" font-size="10.5">시간당 약 12번</text>
+        <circle r="5" fill="var(--rag)"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#lp"/></animateMotion></circle>
+      </g>
+    </svg>
+    <figcaption>사람이 하던 "아이디어 내고, 고치고, 돌리고, 확인하는" 실험 한 바퀴를 에이전트가 쉬지 않고 돕니다.</figcaption>
+  </figure>
+  <p>카파시가 이미 손으로 공들여 다듬어 둔 nanochat에 이틀 동안 돌린 결과입니다.</p>
+  <div class="stats reveal">
+    <div class="card"><div class="big"><span class="unit pre">약</span><span class="count" data-to="700">0</span><span class="unit">번</span></div><span class="lab">이틀간 시도한 실험</span></div>
+    <div class="card"><div class="big"><span class="unit pre">약</span><span class="count" data-to="20">0</span><span class="unit">개</span></div><span class="lab">찾아낸 개선점</span></div>
+    <div class="card"><div class="big"><span class="count" data-to="11">0</span><span class="unit">%</span></div><span class="lab">더 큰 모델의 학습 시간 단축</span></div>
+  </div>
+  <p>그중에는 카파시 본인이 직접 튜닝하며 놓친 설정(어텐션 스케일링, 정규화 등)도 있었습니다. 포춘은 이 패턴에 <b>'카파시 루프'</b>라는 이름을 붙였습니다. 그리고 카파시는 이 실험을 두고 예언 같은 한 문장을 남깁니다.</p>
+  <div class="quote graph"><p>모든 LLM 프론티어 연구소가 이걸 하게 될 것이다. 이것이 최종 보스전이다.</p><span class="en">All LLM frontier labs will do this. It's the final boss battle.</span><span class="who">안드레 카파시, X · 2026년 3월</span></div>
+  <p class="note">이 문장은 이 글 08장의 복선입니다.</p>
+
+  <!-- 05 -->
+  <h2><span class="num">05</span>LLM Wiki, 코드 없이 자라는 백과사전</h2>
+  <p>2026년 4월 4일, 카파시는 GitHub에 <b>실행 코드가 한 줄도 없는 문서</b> <code>llm-wiki.md</code>를 올렸습니다. 그는 이것을 '아이디어 파일'이라고 불렀습니다. 사람이 읽는 설명서가 아니라, 내 AI 에이전트에게 그대로 붙여 넣으면 에이전트가 알아서 시스템을 지어 주는 <b>설계 메모</b>라는 뜻입니다.</p>
+  <div class="grid2">
+    <div class="card"><div class="tagline m-rag">기존 방식 (RAG)</div><h4>임시 알바생</h4><p>질문할 때마다 서고에 뛰어가 관련 문서 몇 장을 훑고 대답합니다. 다음에 비슷한 질문을 하면 또 처음부터 뒤집니다. 지식이 쌓이지 않습니다.</p></div>
+    <div class="card"><div class="tagline m-wiki">LLM Wiki</div><h4>전속 사서</h4><p>새 자료가 들어오면 읽고, 내 백과사전을 직접 고쳐 쓰고, 기존 문서와 링크로 잇고, 옛 주장과 부딪히면 표시해 둡니다. 지식이 복리처럼 쌓입니다.</p></div>
+  </div>
+  <h3>세 층이면 충분하다</h3>
+  <div class="stack reveal">
+    <div class="layer" style="--d:.0s"><span class="lv" style="background: var(--graph)">Schema</span><div><b>운영 지침서</b><span>"새 자료가 오면 이렇게 요약하고 이런 규칙으로 링크를 걸어라"를 자연어로 적은 문서. 예: CLAUDE.md, AGENTS.md</span></div></div>
+    <div class="layer" style="--d:.15s"><span class="lv" style="background: var(--wiki)">Wiki</span><div><b>살아 있는 백과사전</b><span>AI가 원본을 소화해 만든 요약·개념·인물·비교 페이지. AI가 쓰고 사람은 읽습니다.</span></div></div>
+    <div class="layer" style="--d:.3s"><span class="lv" style="background: var(--muted)">Raw</span><div><b>원본 서고</b><span>내가 모은 기사·논문·이미지·데이터. AI는 읽기만 하고 절대 고치지 않습니다.</span></div></div>
+  </div>
+  <p style="margin-top:16px">새 기사 한 편이 들어오면 어떻게 될까요? 버튼을 눌러 보세요.</p>
+  <figure>
+    <div class="btns"><button class="btn" id="wbtn">새 기사 넣기</button></div>
+    <div class="notice" id="wnotice"><b>Raw</b>에 새 자료: "카파시, 앤트로픽 합류" 기사</div>
+    <div class="pages">
+      <span class="chip" data-i="0" data-k="new">카파시.md<span class="st"></span></span>
+      <span class="chip" data-i="1" data-k="upd">에이전틱엔지니어링.md<span class="st"></span></span>
+      <span class="chip" data-i="2" data-k="upd">사전학습.md<span class="st"></span></span>
+      <span class="chip" data-i="3" data-k="cf">유레카랩스.md<span class="st"></span></span>
+      <span class="chip" data-i="4" data-k="upd">index.md<span class="st"></span></span>
+      <span class="chip" data-i="5" data-k="upd">log.md<span class="st"></span></span>
+    </div>
+    <div class="answer" id="wmsg" style="margin-top:12px">기사 한 편이 위키 페이지 여러 곳을 한꺼번에 고칩니다.</div>
+    <figcaption>페이지 이름과 고치는 내용은 원리를 보여 주기 위한 예시입니다. 원문 아이디어 파일에서는 자료 한 편이 위키 페이지 10~15곳을 건드릴 수 있다고 설명합니다.</figcaption>
+  </figure>
+  <p>LLM Wiki가 주목받은 이유는 하나입니다. 예전 같으면 앱과 데이터베이스를 개발해야 했을 개인 지식 엔진(소프트웨어 1.0)을, <b>'마크다운 폴더 + 자연어 규칙 문서'(소프트웨어 3.0)</b>만으로 풀었기 때문입니다. autoresearch에서 사람이 <code>program.md</code>를 쓰고 AI가 실험하듯, 여기서도 <b>사람은 방향과 큐레이션을, AI는 실행과 유지보수를</b> 맡습니다.</p>
+  <p class="note">회사 문서에 LLM Wiki를 붙이면 어떻게 될지는 <a href="2026-11-24-hr-ai-knowledge-architecture.html">Note No.01 '찾아서 답할까, 알고 답할까'</a>에서 RAG·GraphRAG와 나란히 비교했습니다.</p>
+
+  <!-- 06 -->
+  <h2><span class="num">06</span>HackerTube, 2시간 만에 만든 나만의 유튜브</h2>
+  <p>2026년 10월 31일, 카파시의 개인 블로그에 짧은 글이 올라옵니다. 시작은 평범한 금요일 밤이었습니다.</p>
+  <div class="quote graph"><p>금요일 밤 11시, 피곤한 채로 뭘 좀 보려고 유튜브에 들어갔다가, 내가 망가질 대로 망가진 '슬롭의 벽'을 보고 있다는 걸 깨달았다.</p><span class="en">I was looking at an enshittified wall of slop.</span><span class="who">카파시 블로그 'HackerTube' · 2026년 10월 31일</span></div>
+  <p>과장된 썸네일, 같은 주제의 반복 추천. 보통이라면 한숨 쉬고 앱을 껐을 겁니다. 그는 다음 날 아침 클로드(Opus 5.5)에게 "해커뉴스에서 사람들이 추천한 영상들로 우리만의 유튜브를 만들자"고 맡겼습니다.</p>
+  <figure class="reveal" aria-label="20년치 댓글이 영상 목록으로 걸러지는 깔때기">
+    <div class="fun">
+      <div class="row"><div class="lab"><b><small class="u">약</small> 4,300<small class="u">만</small></b>해커뉴스 20년치 댓글</div><div class="bar" style="--w:100%; --d:.1s"></div></div>
+      <div class="row"><div class="lab"><b><span class="count" data-to="39834" data-fmt="n">0</span></b>영상을 추천한 댓글</div><div class="bar" style="--w:60%; --d:.4s"></div></div>
+      <div class="row"><div class="lab"><b><span class="count" data-to="6454" data-fmt="n">0</span></b>여러 사람이 추천한 영상</div><div class="bar" style="--w:50%; --d:.7s"></div></div>
+      <div class="row"><div class="lab"><b><span class="count" data-to="150">0</span></b>주제로 분류</div><div class="bar" style="--w:28%; --d:1s"></div></div>
+    </div>
+    <figcaption>막대 길이는 로그 눈금입니다. 클로드가 댓글을 내려받아 걸러 내고, 또 다른 모델(Sonnet)로 댓글을 분류해 스팸을 지운 뒤, 2007~2026년에 반복 추천된 영상만 남겼습니다.</figcaption>
+  </figure>
+  <p>만드는 데 걸린 시간도 눈에 띕니다. 카파시 본인 서술로 HackerTube는 <b>약 2시간</b>이 걸렸습니다. 이어서 다른 개발자가 정리한 채널 목록으로 영상 약 4만 7천 개짜리 두 번째 사이트 TristanTube를 만들 때는 클로드 코드로 <b>3분</b> 만에 한 번에 끝냈다고 밝혔습니다.</p>
+  <p>더 흥미로운 건 카파시가 직접 한 일입니다. 그는 "전통적인 의미의 엔지니어링은 더 이상 거의 하지 않는다. <b>클로드와 대화만 한다</b>"고 썼습니다. 그가 손으로 한 일은 딱 세 가지였습니다.</p>
+  <div class="grid3 reveal">
+    <div class="card rise" style="--d:.0s"><div class="tagline m-graph">하나</div><h4>API 키 발급</h4><p>영상 정보를 가져오려고 Google Cloud 화면에서 키를 만들었습니다.</p></div>
+    <div class="card rise" style="--d:.15s"><div class="tagline m-graph">둘</div><h4>서버 빌리기</h4><p>사이트를 올릴 가상 서버(VPS)를 켰습니다.</p></div>
+    <div class="card rise" style="--d:.3s"><div class="tagline m-graph">셋</div><h4>도메인 구매</h4><p>hackertube.org 주소를 샀습니다. 서버 IP를 넘기자 배포·보안·최적화는 클로드가 끝냈습니다.</p></div>
+  </div>
+  <div class="analogy">
+    <span class="label">AI 시대의 역설</span>
+    <p>AI가 슬롭을 무한히 찍어 내는 시대에, 카파시는 반대로 AI를 고용해 <b>20년간 사람들의 집단지성이 검증한 보석만 골라내는 '나만의 필터'</b>를 만들었습니다. 플랫폼이 떠먹여 주는 피드를 받아먹던 시대에서, 불편하면 나만을 위한 소프트웨어를 직접 만들어 쓰는 시대로 넘어가고 있다는 신호입니다.</p>
+  </div>
+
+  <!-- 07 -->
+  <h2><span class="num">07</span>같은 AI를 말하지만, 전혀 다른 세상을 본다</h2>
+  <p>눈부신 변화만 말한 건 아닙니다. 2026년 10월 11일, 카파시는 X에 냉정한 관찰 하나를 올렸습니다. 세계 인구가 AI를 경험하는 깊이가 네 층으로 크게 갈라져 있다는 'AI 4단계 계층론'입니다. 그는 이 숫자를 스스로 <b>"냅킨 계산"</b>이라고 불렀습니다. 공식 통계가 아니라 감을 잡기 위한 추정치입니다.</p>
+  <figure>
+    <p class="hint">위로 넓을수록 사람이 많고, 아래로 좁아질수록 AI를 깊이 씁니다. 단계를 눌러 보세요.</p>
+    <div class="btns" id="tierbtns" role="group" aria-label="단계 고르기">
+      <button class="btn" data-t="1" aria-pressed="false">1단계</button>
+      <button class="btn" data-t="2" aria-pressed="false">2단계</button>
+      <button class="btn" data-t="3" aria-pressed="false">3단계</button>
+      <button class="btn" data-t="4" aria-pressed="false">4단계</button>
+    </div>
+    <div class="funnel-wrap reveal">
+    <svg id="funnel" viewBox="0 0 360 326" role="img" aria-label="AI 4단계 깔때기. 1단계 AI 소외 계층 약 60억 명(75%), 2단계 가끔 쓰는 사용자 10억~20억 명(20%), 3단계 일하는 파워 유저 약 2,000만 명(0.2%), 4단계 빅테크 내부자 약 5,000명(0.00006%). 아래로 갈수록 좁아지고 맨 아래는 연구소 서버로 이어진다">
+      <defs>
+        <filter id="fglow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <linearGradient id="fstem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5A35C"/><stop offset="1" stop-color="#5CC8C2"/></linearGradient>
+      </defs>
+      <rect x="0" y="0" width="360" height="326" rx="12" fill="#0B1220"/>
+      <g font-family="Noto Sans KR, sans-serif">
+        <!-- 1단계 -->
+        <g class="tier t1" style="--d:.1s">
+          <path d="M130 20 L350 20 L325 95 L155 95 Z" fill="rgba(143,184,255,.10)" stroke="#8FB8FF" stroke-width="1.5" filter="url(#fglow)"/>
+          <ellipse cx="240" cy="20" rx="110" ry="6" fill="rgba(143,184,255,.18)" stroke="#8FB8FF" stroke-width="1"/>
+          <g id="ppl1" fill="#AFC6EE"></g>
+          <line x1="112" y1="58" x2="143" y2="58" stroke="#8FB8FF" stroke-width="1" stroke-dasharray="2 3"/>
+          <text x="8" y="44" font-size="10" fill="#8FB8FF">1단계</text>
+          <text x="8" y="58" font-size="11.5" font-weight="700" fill="#E6EEFF">AI 소외 계층</text>
+          <text x="8" y="72" font-size="9.5" fill="#9FB0CC">약 60억 명 · 75%</text>
+        </g>
+        <!-- 2단계 -->
+        <g class="tier t2" style="--d:.35s">
+          <path d="M157 100 L323 100 L298 165 L182 165 Z" fill="rgba(126,224,161,.10)" stroke="#7EE0A1" stroke-width="1.5" filter="url(#fglow)"/>
+          <g id="ppl2"></g>
+          <line x1="112" y1="133" x2="170" y2="133" stroke="#7EE0A1" stroke-width="1" stroke-dasharray="2 3"/>
+          <text x="8" y="119" font-size="10" fill="#7EE0A1">2단계</text>
+          <text x="8" y="133" font-size="11.5" font-weight="700" fill="#E6FFF0">가끔 쓰는 사용자</text>
+          <text x="8" y="147" font-size="9.5" fill="#9FB0CC">10억~20억 명 · 20%</text>
+        </g>
+        <!-- 3단계 -->
+        <g class="tier t3" style="--d:.6s">
+          <path d="M184 170 L296 170 L268 225 L212 225 Z" fill="rgba(242,193,78,.12)" stroke="#F2C14E" stroke-width="1.5" filter="url(#fglow)"/>
+          <g id="ppl3"></g>
+          <line x1="112" y1="198" x2="198" y2="198" stroke="#F2C14E" stroke-width="1" stroke-dasharray="2 3"/>
+          <text x="8" y="184" font-size="10" fill="#F2C14E">3단계</text>
+          <text x="8" y="198" font-size="11.5" font-weight="700" fill="#FFF5DA">일하는 파워 유저</text>
+          <text x="8" y="212" font-size="9.5" fill="#9FB0CC">약 2,000만 명 · 0.2%</text>
+          <circle cx="309" cy="178" r="7" fill="none" stroke="#F2C14E" stroke-width="1.3"/>
+          <text x="309" y="181.5" text-anchor="middle" font-size="9" font-weight="700" fill="#F2C14E">$</text>
+          <text x="300" y="198" font-size="9" fill="#F2C14E">월 200달러급</text>
+          <text x="300" y="210" font-size="9" fill="#F2C14E">최상위 요금제</text>
+        </g>
+        <!-- 4단계 -->
+        <g class="tier t4" style="--d:.85s">
+          <path d="M212 225 L268 225 L248 236 L232 236 Z" fill="rgba(245,163,92,.25)" stroke="#F5A35C" stroke-width="1.2"/>
+          <rect x="232" y="236" width="16" height="56" rx="3" fill="url(#fstem)" opacity=".85" filter="url(#fglow)"/>
+          <g class="flow" fill="none" stroke-width="1.2" stroke-linecap="round">
+            <path d="M236 292 C232 306 214 312 196 322" stroke="#5CC8C2"/>
+            <path d="M240 292 C240 306 236 314 232 324" stroke="#8FB8FF"/>
+            <path d="M244 292 C250 306 268 312 286 322" stroke="#5CC8C2"/>
+            <path d="M238 292 C230 310 190 314 160 322" stroke="#7EE0A1"/>
+            <path d="M242 292 C252 310 300 314 330 320" stroke="#F2C14E"/>
+          </g>
+          <g fill="#16233A" stroke="#5CC8C2" stroke-width=".8">
+            <rect x="286" y="246" width="12" height="40" rx="1.5"/><rect x="302" y="240" width="12" height="46" rx="1.5"/><rect x="318" y="246" width="12" height="40" rx="1.5"/><rect x="334" y="252" width="12" height="34" rx="1.5"/>
+          </g>
+          <g fill="#7EE0A1"><circle cx="292" cy="254" r="1"/><circle cx="308" cy="250" r="1"/><circle cx="324" cy="256" r="1"/><circle cx="340" cy="260" r="1"/><circle cx="292" cy="262" r="1"/><circle cx="308" cy="260" r="1"/></g>
+          <line x1="112" y1="262" x2="232" y2="262" stroke="#F5A35C" stroke-width="1" stroke-dasharray="2 3"/>
+          <text x="8" y="248" font-size="10" fill="#F5A35C">4단계</text>
+          <text x="8" y="262" font-size="11.5" font-weight="700" fill="#FFE9D6">빅테크 내부자</text>
+          <text x="8" y="276" font-size="9.5" fill="#9FB0CC">약 5,000명 · 0.00006%</text>
+          <text x="8" y="290" font-size="9" fill="#7C8BA6">미공개 AI를 다룸</text>
+        </g>
+      </g>
+    </svg>
+    </div>
+    <div class="answer" id="tiermsg" style="margin-top:10px">80억 명 가운데 3단계는 약 2,000만 명, 4단계는 약 5,000명입니다. 아래로 내려갈수록 사람 수는 수천 배씩 줄어듭니다.</div>
+  </figure>
+  <div class="scroll"><table>
+    <thead><tr><th>단계</th><th>AI 활용 수준</th><th>추정 규모</th><th>비유</th></tr></thead>
+    <tbody>
+      <tr><td><b>1</b></td><td><b>AI 소외 계층</b>. LLM을 거의 접해 보지 않음</td><td>약 60억 명 (75%)</td><td>바다를 사진으로만 봄</td></tr>
+      <tr><td><b>2</b></td><td><b>가끔 쓰는 사용자</b>. 무료 챗봇을 가끔. 조금 나은 검색, 글쓰기 보조</td><td>10억~20억 명 (20%)</td><td>해변에 발 담그기</td></tr>
+      <tr><td><b>3</b></td><td><b>일하는 파워 유저</b>. 월 200달러급 최상위 요금제로 코딩·수학에 최신 모델을 전문적으로. 몇 주짜리 일을 프롬프트 하나로</td><td>약 2,000만 명 (0.2%)</td><td>요트 직접 몰기</td></tr>
+      <tr><td><b>4</b></td><td><b>빅테크 내부자</b>. 연구소 안의 미공개 시스템. 수많은 에이전트가 몇 주씩 협업</td><td>약 5,000명 (0.00006%)</td><td>심해 탐사선</td></tr>
+    </tbody>
+  </table></div>
+  <h3>무엇이 층을 가르나</h3>
+  <div class="grid3">
+    <div class="card"><div class="tagline m-rag">맡기는 일의 크기</div><p>질문 하나를 던지는가, 몇 주짜리 프로젝트를 통째로 맡기는가.</p></div>
+    <div class="card"><div class="tagline m-wiki">분야</div><p>AI 능력은 코드·수학처럼 결과를 검증할 수 있는 분야에서 가장 먼저 치솟는다.</p></div>
+    <div class="card"><div class="tagline m-graph">접근 수준</div><p>무료 버전, 유료 버전, 연구소 내부 버전이 서로 다르다.</p></div>
+  </div>
+  <p>이 그림이 주는 교훈은 공포가 아니라 <b>전략</b>입니다. 대부분의 직장인은 이미 2단계에 있습니다. 그런데 "이메일 초안 써 줘"에 머무는 사람과, AI에게 목표·자료·검증 기준을 주고 프로젝트 단위 결과물을 받아 내는 사람의 격차는 점점 벌어집니다. 비싼 모델을 결제하는 게 실력이 아니라, <b>내 일을 '검증할 수 있는 큰 덩어리'로 쪼개 맡기는 설계 능력</b>이 진짜 경쟁력입니다.</p>
+
+  <!-- 08 -->
+  <h2><span class="num">08</span>지금 앤트로픽에서 하는 일, '최종 보스전'</h2>
+  <p>2026년 5월 19일(미국 시간), 카파시는 X에 짧은 글을 올렸습니다.</p>
+  <div class="quote"><p>개인적인 소식: 앤트로픽에 합류했습니다. 앞으로 몇 년간 LLM 최전선은 특히 결정적인 시기가 될 것입니다. 다시 연구개발로 돌아가게 되어 매우 설렙니다. 교육에 대한 열정은 여전하며, 때가 되면 그 일도 다시 이어 갈 계획입니다.</p><span class="en">Personal update: I've joined Anthropic. ... I remain deeply passionate about education and plan to resume my work on it in time.</span><span class="who">안드레 카파시, X · 2026년 5월 19일</span></div>
+
+  <h3>사전학습은 '학교', 사후학습은 '직장 연수'</h3>
+  <figure class="reveal" aria-label="사전학습과 사후학습 비교">
+    <div class="school">
+      <div class="row"><b>사전학습</b><div class="bar" style="--w:100%; --d:.1s; background: var(--accent)">인류의 글과 코드를 읽으며 기초 지식과 사고력을 쌓는 '학교'</div></div>
+      <div class="row"><b>사후학습</b><div class="bar" style="--w:42%; --d:.5s; background: var(--wiki)">대화 예절과 도구 쓰는 습관을 다듬는 '연수'</div></div>
+    </div>
+    <figcaption>막대는 역할의 차이를 보여 주는 그림입니다. 사전학습은 모델 개발에서 가장 비싸고 연산이 많이 드는 단계라, 학습 버튼을 누르기 전에 "어떤 구조로, 어떤 데이터를, 어떤 설정으로"를 찾는 연구가 다음 세대 모델의 한계를 좌우합니다.</figcaption>
+  </figure>
+
+  <h3>미션: 클로드로 다음 클로드의 연구를 앞당기다</h3>
+  <p>앤트로픽에 따르면 카파시는 사전학습 팀(팀장 닉 조셉)에 합류해, <b>클로드 자체를 활용해 사전학습 연구를 가속하는 새 팀</b>을 꾸리고 있습니다.</p>
+  <p>구체적으로 어떤 일일까요? 앤트로픽이 공개한 것은 "클로드로 사전학습 연구를 가속한다"는 방향까지입니다. 다만 카파시가 3월에 autoresearch를 공개하며 그린 다음 단계를 보면 윤곽이 잡힙니다. 그는 <b>"에이전트 무리를 띄워 작은 모델을 함께 튜닝하게 하고, 가장 유망한 아이디어를 점점 더 큰 규모로 올려 보낸다"</b>고 썼습니다.</p>
+  <div class="grid3 reveal">
+    <div class="card rise" style="--d:.0s"><div class="tagline m-risk">1 · 작게, 많이</div><h4>에이전트가 실험을 쏟아낸다</h4><p>클로드 에이전트들이 작은 모델로 구조, 데이터 배합, 학습 설정을 바꿔 가며 사람이 따라갈 수 없는 속도로 시험합니다.</p></div>
+    <div class="card rise" style="--d:.15s"><div class="tagline m-risk">2 · 될성부른 것만 위로</div><h4>큰 모델에서 다시 검증</h4><p>작은 규모에서 효과가 확인된 아이디어만 골라 점점 더 큰 모델에 옮겨 봅니다. 비싼 대형 학습은 검증된 아이디어에만 씁니다.</p></div>
+    <div class="card rise" style="--d:.3s"><div class="tagline m-risk">3 · 사람은 방향과 판정</div><h4>연구자는 지휘자가 된다</h4><p>무엇을 시험할지 정하는 지침(program.md 같은 문서)과 평가 기준을 쓰고, 나온 결과가 진짜 개선인지 판단합니다.</p></div>
+  </div>
+  <p class="note">위 세 단계는 카파시가 공개한 autoresearch 방식에 비춰 본 그림이며, 앤트로픽 내부의 구체적인 작업 방식은 공개되지 않았습니다.</p>
+  <figure class="reveal" aria-label="AI가 다음 AI의 연구를 돕는 나선">
+    <svg viewBox="0 0 360 170" role="img" aria-label="지금의 클로드가 학습 실험을 수천 번 돌리고, 더 나은 학습법을 찾아, 다음 클로드로 올라가는 나선형 경로">
+      <g font-family="Noto Sans KR, sans-serif" font-size="11">
+        <path id="sp" d="M30 150 C 90 150, 90 100, 140 105 S 210 80, 230 60 S 300 25, 335 20" fill="none" stroke="var(--line)" stroke-width="3"/>
+        <path d="M30 150 C 90 150, 90 100, 140 105 S 210 80, 230 60 S 300 25, 335 20" fill="none" stroke="var(--risk)" stroke-width="3" class="draw" pathLength="1" style="--d:.2s"/>
+        <g class="pop" style="--d:.2s"><circle cx="30" cy="150" r="7" fill="var(--surface)" stroke="var(--risk)" stroke-width="3"/><text x="44" y="166" fill="var(--ink)" font-weight="600">지금의 Claude</text></g>
+        <g class="pop" style="--d:.6s"><circle cx="140" cy="105" r="6" fill="var(--risk)"/><text x="140" y="132" text-anchor="middle" fill="var(--muted)">학습 실험 수천 번</text></g>
+        <g class="pop" style="--d:1s"><circle cx="230" cy="60" r="6" fill="var(--risk)"/><text x="230" y="88" text-anchor="middle" fill="var(--muted)">더 나은 학습법 발견</text></g>
+        <g class="pop" style="--d:1.4s"><circle cx="335" cy="20" r="8" fill="var(--risk)"/><text x="322" y="44" text-anchor="end" fill="var(--risk)" font-weight="600">다음 Claude</text></g>
+        <circle r="5" fill="var(--risk)"><animateMotion dur="4.5s" repeatCount="indefinite"><mpath href="#sp"/></animateMotion></circle>
+      </g>
+    </svg>
+    <figcaption>사람 연구자가 하루에 몇 번밖에 못 하는 가설·실험·검증을 AI가 수백, 수천 번 돌린다면 연구 속도가 달라집니다. AI가 AI의 발전을 앞당기는 고리입니다.</figcaption>
+  </figure>
+  <div class="grid2">
+    <div class="card"><div class="tagline m-graph">2026년 3월 · 복선</div><h4>"최종 보스전" 예언</h4><p>GPU 한 장으로 autoresearch를 돌리며 "모든 프론티어 연구소가 이걸 하게 될 것"이라고 썼습니다.</p></div>
+    <div class="card"><div class="tagline m-risk">2026년 5월 · 회수</div><h4>그 일이 직업이 되다</h4><p>두 달 뒤, 최고 수준의 모델과 연구 인프라가 있는 곳에서 바로 그 일을 맡았습니다.</p></div>
+  </div>
+
+  <div class="analogy">
+    <span class="label">그래서 더 기대되는 것</span>
+    <p>불과 1년 전 "에이전트는 내 코드에 도움이 안 된다"고 말하던 사람이, 이제 에이전트에게 차세대 모델의 학습법을 찾게 하는 팀을 이끕니다. GPU 한 장으로 이틀 만에 학습 시간을 11% 줄였던 그 고리가 프론티어 연구소의 규모로 돌아가면 무엇이 나올까요. 다음 클로드의 어느 부분에 그의 손길이 묻어 있을지, 그리고 "때가 되면 교육으로 돌아오겠다"던 약속대로 이 경험을 언젠가 또 누구나 따라 할 수 있는 짧은 코드와 강의로 풀어낼지, 벌써부터 기대됩니다.</p>
+  </div>
+
+  <!-- 09 -->
+  <h2><span class="num">09</span>"AI가 코딩을 대체한다"는 말의 진짜 뜻</h2>
+  <p>"그럼 카파시는 AI가 코딩을 완전히 대체한다고 보나요?" 그의 최근 행보를 묶으면 답은 이렇습니다. <b>사람의 타이핑은 이미 대체되는 중이고, AI는 가장 어려운 연구 코드와 실험 고리로 올라가고 있다. 다만 방향과 판단, 검증은 여전히 사람의 몫이다.</b></p>
+  <div class="grid3">
+    <div class="card"><div class="tagline m-rag">일상 코딩</div><h4>타이핑은 이미 위임</h4><p>"99%의 시간 동안 코드를 직접 쓰지 않는다", "클로드와 대화만 한다". 2시간짜리 HackerTube가 그 증거입니다.</p></div>
+    <div class="card"><div class="tagline m-graph">남은 숙제</div><h4>품질은 학습의 문제</h4><p>그는 AI 코드 품질이 아쉬운 이유를 "미적 감각에 대한 보상이 강화학습에 없어서"로 보고, "근본적 한계는 없다. 연구소들이 아직 안 했을 뿐"이라고 했습니다.</p></div>
+    <div class="card"><div class="tagline m-risk">연구 자동화</div><h4>실험실 동료로</h4><p>AI는 웹 버튼을 만드는 수준을 넘어, 다음 AI를 만드는 실험 고리 자체를 돌리기 시작했습니다.</p></div>
+  </div>
+  <p class="note">코드 품질이 결국 모델 학습의 문제라는 그의 진단을 보면, 응용 도구가 아니라 사전학습 연구로 돌아간 선택은 자연스러워 보입니다. 이는 합류 동기에 대한 공식 설명이 아니라 필자의 해석입니다.</p>
+  <p>그렇다고 사람이 필요 없어지는 이야기는 아닙니다. 그는 Sequoia 대담을 마무리하며, 최근 본 트윗 한 줄이 계속 머릿속에 맴돈다고 소개했습니다.</p>
+  <div class="quote wiki"><p>생각은 외주할 수 있어도, 이해는 외주할 수 없다.</p><span class="en">You can outsource your thinking, but you can't outsource your understanding.</span><span class="who">Sequoia AI Ascent 2026 대담에서 카파시가 인용</span></div>
+  <p>무엇을 만들 가치가 있는지, 어떤 결과가 수상한지 알아야 에이전트를 제대로 지휘할 수 있다는 뜻입니다. 그의 말대로 <b>"이해하지 못하면 좋은 감독이 될 수 없습니다."</b></p>
+
+  <!-- 10 -->
+  <h2><span class="num">10</span>한계 · 오해 · 논쟁</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>쟁점</th><th>내용</th><th>근거 수준</th></tr></thead>
+    <tbody>
+      <tr><td>"카파시가 AI 코딩을 끝까지 밀었다"</td><td>2025년 10월에는 에이전트가 도움이 안 됐다고 했고, 12월 이후 평가가 바뀌었습니다. 지금도 코드 품질에는 비판적입니다. 한쪽 발언만 떼어 인용하면 오해가 생깁니다.</td><td><span class="tag fact">확인된 사실</span></td></tr>
+      <tr><td>autoresearch의 11% 단축</td><td>카파시 본인의 발표와 이를 인용한 보도에 근거합니다. 작은 모델에서 찾은 개선을 큰 모델에 옮긴 결과이며, 프론티어급 모델 규모에서 검증된 수치는 아닙니다.</td><td><span class="tag claim">주장·발표</span></td></tr>
+      <tr><td>HackerTube 2시간, TristanTube 3분</td><td>본인 서술입니다. 데이터셋 준비, 서버 준비 같은 사람의 작업 시간이 어떻게 계산됐는지는 공개되지 않았습니다.</td><td><span class="tag claim">주장·발표</span></td></tr>
+      <tr><td>4단계 계층론의 숫자</td><td>본인이 "냅킨 계산"이라고 밝힌 추정치이며 출처 통계가 없습니다. 방향을 보는 그림으로 써야 합니다.</td><td><span class="tag guess">추정</span></td></tr>
+      <tr><td>앤트로픽 합류 동기</td><td>공식 발표는 "R&amp;D로 돌아가고 싶다", "클로드로 사전학습 연구를 가속하는 팀". 코드 품질과의 연결은 필자의 해석입니다.</td><td><span class="tag guess">추정</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <!-- 11 -->
+  <h2><span class="num">11</span>일과 실무에 주는 의미</h2>
+  <p>카파시의 2025~2026년은 앞으로 몇 년을 어떻게 일할지에 대한 선명한 나침반입니다. 글을 덮기 전에 세 가지만 스스로 물어보면 좋겠습니다.</p>
+  <div class="grid3">
+    <div class="card"><h4>나는 몇 단계에 서 있나</h4><p>질문하고 답을 받는 2단계라면, 결과를 검증할 수 있는 반복 업무 하나를 골라 에이전트에게 통째로 맡겨 보세요.</p></div>
+    <div class="card"><h4>바이브인가, 엔지니어링인가</h4><p>AI에게 일을 줄 때 규칙·참고 자료·검증 기준을 함께 주는 습관. 그것이 소프트웨어 3.0 시대의 실력입니다.</p></div>
+    <div class="card"><h4>나만의 위키와 튜브는</h4><p>모은 자료를 AI와 위키로 쌓아 보거나, 매일 겪는 작은 불편을 2시간짜리 도구로 풀어 보세요. 그 순간 소비자가 아니라 생산자가 됩니다.</p></div>
+  </div>
+  <p class="note">강연의 흐름을 육성으로 복습하고 싶다면 한글 자막판 <a href="https://www.youtube.com/watch?v=uHfoBKLzfNU">소프트웨어가 다시 바뀐다 | 안드레 카파시</a>를 함께 보시길 권합니다.</p>
+
+  <!-- 12 -->
+  <h2><span class="num">12</span>용어집</h2>
+  <dl class="glossary">
+    <dt>LLM (대형 언어 모델)</dt><dd>엄청난 양의 글을 학습해 문장을 이해하고 만들어 내는 AI. ChatGPT, Claude 등.</dd>
+    <dt>프롬프트</dt><dd>AI에게 주는 지시문. 소프트웨어 3.0에서는 이것이 곧 프로그램이다.</dd>
+    <dt>가중치 (Weights)</dt><dd>신경망 안의 수많은 숫자. 학습은 이 숫자들을 조정하는 일이다.</dd>
+    <dt>에이전트</dt><dd>목표를 받으면 스스로 계획하고 도구를 써서 여러 단계를 해내는 AI.</dd>
+    <dt>바이브 코딩</dt><dd>코드를 거의 보지 않고 말로만 지시해 소프트웨어를 만드는 방식. 실험·일회성 도구에 어울린다.</dd>
+    <dt>에이전틱 엔지니어링</dt><dd>여러 에이전트를 지휘·검증하면서도 품질과 보안 책임은 사람이 지는 전문 작업 방식.</dd>
+    <dt>슬롭 (Slop)</dt><dd>대충 대량으로 찍어 낸 저질 결과물. AI 생성 콘텐츠를 비판할 때 자주 쓰인다.</dd>
+    <dt>RAG (검색 증강 생성)</dt><dd>질문이 올 때마다 관련 문서를 찾아 AI에게 건네고 읽고 답하게 하는 방식.</dd>
+    <dt>사전학습 (Pretraining)</dt><dd>방대한 글과 코드로 모델의 기초 지식과 사고력을 만드는 단계. 가장 비싸다.</dd>
+    <dt>사후학습 (Post-training)</dt><dd>사전학습을 마친 모델의 말투·행동·도구 사용을 다듬는 단계.</dd>
+    <dt>강화학습</dt><dd>잘하면 보상을 주며 행동을 익히게 하는 학습. 결과를 검증할 수 있는 분야에서 특히 강하다.</dd>
+    <dt>VPS</dt><dd>빌려 쓰는 가상 서버. 웹사이트를 인터넷에 올릴 때 쓴다.</dd>
+  </dl>
+
+  <!-- 13 -->
+  <h2><span class="num">13</span>출처</h2>
+  <ol class="src">
+    <li><a href="https://www.youtube.com/watch?v=LCEmiRjPEtQ">Andrej Karpathy: Software Is Changing (Again)</a> (Y Combinator, 2025.6) · <a href="https://latent.space/p/s3/">Latent Space 강연 정리(슬라이드 문구)</a></li>
+    <li><a href="https://x.com/karpathy/status/1886192184808149383">카파시 X, 바이브 코딩 게시물</a> (2025.2) · <a href="https://observer.com/2026/02/andrej-karpathy-new-term-ai-coding">Observer, Collins 올해의 단어 언급</a> (2026.2)</li>
+    <li><a href="https://x.com/karpathy/status/1977758204139331904">카파시 X, nanochat은 거의 손으로 작성</a> (2025.10) · <a href="https://www.dwarkesh.com/p/andrej-karpathy">Dwarkesh Patel 팟캐스트</a> (2025.10)</li>
+    <li><a href="https://x.com/karpathy/status/2019137879310836075">카파시 X, 바이브 코딩 1주년 회고와 에이전틱 엔지니어링</a> (2026.2) · <a href="https://x.com/karpathy/status/2026731645169185220">12월 전환점 게시물</a> (2026.2)</li>
+    <li><a href="https://github.com/karpathy/autoresearch">GitHub karpathy/autoresearch</a> (2026.3) · <a href="https://fortune.com/2026/03/17/andrej-karpathy-loop-autonomous-ai-agents-future/">Fortune, 'The Karpathy Loop'</a> (2026.3)</li>
+    <li><a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f">Andrej Karpathy, LLM Wiki (GitHub Gist)</a> (2026.4)</li>
+    <li><a href="https://karpathy.bearblog.dev/sequoia-ascent-2026/">카파시 블로그, Sequoia Ascent 2026 대담 정리</a> (2026.4)</li>
+    <li><a href="https://x.com/karpathy/status/2056753169888334312">카파시 X, 앤트로픽 합류</a> · <a href="https://techcrunch.com/2026/05/19/openai-co-founder-andrej-karpathy-joins-anthropics-pre-training-team">TechCrunch</a> (2026.5)</li>
+    <li><a href="https://www.swarchitect.net/en/karpathy-llm-usage-funnel-2026-10">SW Architect, 카파시 4단계 계층론 정리</a> (원문: 카파시 X, 2026.10.11)</li>
+    <li><a href="https://karpathy.bearblog.dev/hacker-tube/">카파시 블로그, HackerTube</a> (2026.10.31) · <a href="https://hackertube.org/about">hackertube.org</a> · <a href="https://www.the-decoder.com/andrej-karpathy-built-a-curated-video-platform-in-a-weekend-using-claude-and-20-years-of-hacker-news">The Decoder, TristanTube</a></li>
+  </ol>
+
+  <footer>AI Field Notes · Note No.02 · 2026-12-06 발행 · 그래프의 높낮이, 위키 페이지 이름, 점 그림은 원리를 보여 주기 위한 예시이며, 수치는 기준 시점의 공개 자료입니다. 근거 수준은 10의 표로 구분했습니다.</footer>
+</div>
+
+<script>
+(function () {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) document.querySelectorAll('svg').forEach(s => s.pauseAnimations && s.pauseAnimations());
+
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); runCounters(e.target); io.unobserve(e.target); } });
+  }, { threshold: 0.25 }) : null;
+  document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : (el.classList.add('in'), runCounters(el)));
+
+  function runCounters(root) {
+    root.querySelectorAll('.count').forEach(c => {
+      const to = parseFloat(c.dataset.to), fmt = c.dataset.fmt, t0 = performance.now(), dur = reduce ? 1 : 1400;
+      (function step(t) { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3), v = Math.round(to * e);
+        c.textContent = fmt === 'n' ? v.toLocaleString('ko-KR') : v; if (p < 1) requestAnimationFrame(step); })(t0);
+    });
+  }
+  function press(group, btn) { group.querySelectorAll('.btn').forEach(b => b.setAttribute('aria-pressed', String(b === btn))); }
+
+  // 02 소프트웨어 1.0 / 2.0 / 3.0
+  const V = [
+    { who: '누가 프로그램을 짜나: <b>사람이 규칙을 한 줄씩</b>',
+      body: () => '<div class="codebox">물 = 끓이기(500, "ml")\nif 물.온도 &gt;= 100:\n    면_넣기()\n    기다리기(180)   # 정확히 3분\n    불_끄기()</div>',
+      note: 'Python·C++ 같은 언어로 모든 단계를 빠짐없이 적습니다. 정확하지만, 적지 않은 상황은 못 다룹니다.' },
+    { who: '누가 프로그램을 짜나: <b>데이터와 학습이</b> (카파시가 2017년에 이름 붙임)',
+      body: () => { let h = '<div class="wgrid" aria-label="신경망 가중치 숫자들">'; for (let i = 0; i < 32; i++) { const n = (Math.random() * 2 - 1).toFixed(2); h += `<span style="--d:${(i * 0.03).toFixed(2)}s">${n}</span>`; } return h + '</div>'; },
+      note: '레시피 대신 수많은 요리 사례(데이터)를 보여 주면, 신경망이 스스로 감을 익혀 내부 숫자(가중치)를 조정합니다. 사람은 이 숫자를 직접 쓰지 않습니다.' },
+    { who: '누가 프로그램을 짜나: <b>사람이 말로</b>',
+      body: () => '<div class="say"><div class="face">나</div><div class="bub"><span class="typed">비 오는 날 어울리는 얼큰한 국물 요리, 20분 안에 부탁해</span></div></div>',
+      note: 'LLM이라는 만능 주방장이 맥락을 이해하고 도구를 써서 결과를 만듭니다. 프롬프트와 맥락이 곧 프로그램입니다.' }
+  ];
+  const verbtns = document.getElementById('verbtns');
+  function showVer(i) { document.getElementById('verwho').innerHTML = V[i].who; document.getElementById('verbody').innerHTML = V[i].body(); document.getElementById('vernote').textContent = V[i].note; }
+  verbtns.addEventListener('click', e => { const b = e.target.closest('.btn'); if (!b) return; press(verbtns, b); showVer(+b.dataset.v); });
+  showVer(0);
+
+  // 02 데모 vs 제품
+  const runsEl = document.getElementById('runs'), vany = document.getElementById('vany'), vall = document.getElementById('vall'), runbtn = document.getElementById('runbtn');
+  for (let i = 0; i < 10; i++) { const d = document.createElement('span'); d.className = 'run'; d.textContent = i + 1; runsEl.appendChild(d); }
+  runbtn.addEventListener('click', () => {
+    const dots = [...runsEl.children], bad = Math.floor(Math.random() * 10), T = reduce ? 0 : 160;
+    runbtn.disabled = true; vany.textContent = '?'; vall.textContent = '?'; vany.className = 'v'; vall.className = 'v';
+    dots.forEach(d => d.className = 'run');
+    dots.forEach((d, i) => setTimeout(() => { d.className = 'run ' + (i === bad ? 'ng' : 'ok'); }, T * (i + 1)));
+    setTimeout(() => { vany.textContent = 'true · 데모 성공'; vany.className = 'v t'; vall.textContent = 'false · 제품 실패'; vall.className = 'v f'; runbtn.disabled = false; runbtn.textContent = '다시 실행하기'; }, T * 11 + 100);
+  });
+
+  // 05 새 기사 → 위키 갱신
+  const wbtn = document.getElementById('wbtn'), notice = document.getElementById('wnotice'), wmsg = document.getElementById('wmsg');
+  const chips = [...document.querySelectorAll('.chip[data-i]')];
+  const label = { new: '새로 씀', upd: '갱신', cf: '충돌 표시' };
+  wbtn.addEventListener('click', () => {
+    wbtn.setAttribute('aria-pressed', 'true');
+    notice.classList.remove('show'); chips.forEach(c => { c.className = 'chip'; c.querySelector('.st').textContent = ''; });
+    const T = reduce ? 0 : 1;
+    setTimeout(() => notice.classList.add('show'), 50);
+    chips.forEach((c, k) => setTimeout(() => { c.className = 'chip ' + c.dataset.k; c.querySelector('.st').textContent = label[c.dataset.k]; }, T * (700 + k * 380)));
+    setTimeout(() => wmsg.innerHTML = 'AI 사서가 기사를 읽고 인물 페이지를 새로 쓰고, 관련 개념 페이지를 고쳤습니다. <b>유레카랩스.md</b>에는 "교육 일은 때가 되면 다시"라는 새 내용이 옛 서술과 달라 <b>충돌 표시</b>를 남겼습니다.', T * 1700);
+    setTimeout(() => wmsg.innerHTML += ' 마지막으로 목차(index.md)와 변경 일지(log.md)를 갱신합니다. 다음 질문부터는 이 정리 노트를 바로 읽고 답합니다.', T * 3200);
+  });
+
+  // 07 4단계 깔때기: 단계별 사람 그리기
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, attrs, parent) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); parent.appendChild(el); return el; };
+  const person = (g, x, y, s, fill) => { mk('circle', { cx: x, cy: y, r: 2.4 * s, fill }, g); mk('path', { d: `M${x - 4 * s} ${y + 9 * s} Q${x - 4 * s} ${y + 3 * s} ${x} ${y + 3 * s} Q${x + 4 * s} ${y + 3 * s} ${x + 4 * s} ${y + 9 * s} Z`, fill }, g); };
+  const p1 = document.getElementById('ppl1');
+  [[36, 148, 332], [54, 154, 326], [72, 160, 320]].forEach(([y, x0, x1]) => { for (let x = x0 + 6; x <= x1 - 6; x += 11) person(p1, x + (y % 2) * 3, y, .9, '#AFC6EE'); });
+  const p2 = document.getElementById('ppl2');
+  [190, 215, 240, 265, 290].forEach((x, i) => { person(p2, x, 136, 1.1, '#BFEFD0'); if (i % 2 === 0) { mk('rect', { x: x - 8, y: 112, width: 16, height: 10, rx: 3, fill: 'none', stroke: '#7EE0A1', 'stroke-width': .9 }, p2); mk('circle', { cx: x - 3, cy: 117, r: .9, fill: '#7EE0A1' }, p2); mk('circle', { cx: x, cy: 117, r: .9, fill: '#7EE0A1' }, p2); mk('circle', { cx: x + 3, cy: 117, r: .9, fill: '#7EE0A1' }, p2); } });
+  const p3 = document.getElementById('ppl3');
+  [218, 240, 262].forEach(x => { person(p3, x, 186, 1.15, '#FFE2A0'); mk('rect', { x: x - 6, y: 200, width: 12, height: 7, rx: 1, fill: '#1E2A40', stroke: '#F2C14E', 'stroke-width': .9 }, p3); mk('line', { x1: x - 8, y1: 208, x2: x + 8, y2: 208, stroke: '#F2C14E', 'stroke-width': 1.2 }, p3); });
+  const popsvg = document.getElementById('funnel'), tierbtns = document.getElementById('tierbtns'), tiermsg = document.getElementById('tiermsg');
+  const TM = {
+    1: '<b>1단계 · AI 소외 계층 (약 60억 명, 75%)</b>. AI를 거의 써 보지 않았거나 접근이 어려운 다수입니다.',
+    2: '<b>2단계 · 가끔 쓰는 사용자 (10억~20억 명, 20%)</b>. 무료 챗봇을 검색·글쓰기 보조로 가끔 씁니다. 사람과 이야기하는 게 주업무인 임원들도 여기에 많다고 그는 봤습니다.',
+    3: '<b>3단계 · 일하는 파워 유저 (약 2,000만 명, 0.2%)</b>. 월 200달러급 최상위 요금제로 코딩·수학 같은 전문 분야에서 최신 모델을 쓰며, 몇 주~몇 달짜리 일을 에이전트가 프롬프트 하나로 끝내는 장면을 직접 봅니다.',
+    4: '<b>4단계 · 빅테크 내부자 (약 5,000명, 0.00006%)</b>. 3단계의 4,000분의 1입니다. 최전선 연구소 안에서 아직 공개되지 않은 시스템과 수많은 에이전트를 다루는 사람들입니다.'
+  };
+  tierbtns.addEventListener('click', e => {
+    const b = e.target.closest('.btn'); if (!b) return; press(tierbtns, b); const t = b.dataset.t;
+    popsvg.setAttribute('class', 'f' + t); tiermsg.innerHTML = TM[t];
+  });
+})();
+</script>
+</body>
+</html>

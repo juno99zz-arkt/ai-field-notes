@@ -1,5 +1,27 @@
 [
  {
+  "id": "note-02",
+  "no": 2,
+  "date": "2026-12-06",
+  "category": "에이전트",
+  "title": "AI의 최전선, 안드레 카파시 완벽 가이드: 바이브 코딩, LLM Wiki, 그리고 앤트로픽",
+  "subtitle": "바이브 코딩, 소프트웨어 3.0, 에이전틱 엔지니어링, LLM Wiki, HackerTube, AI 4단계 깔때기, 그리고 앤트로픽의 '최종 보스전'. 안드레 카파시의 2025~2026년을 그림과 비유로 따라가 봤습니다.",
+  "level": 1,
+  "minutes": 15,
+  "keywords": [
+   "Karpathy",
+   "바이브 코딩",
+   "소프트웨어 3.0",
+   "에이전틱 엔지니어링",
+   "autoresearch",
+   "LLM Wiki",
+   "HackerTube",
+   "AI 4단계",
+   "앤트로픽"
+  ],
+  "siteUrl": "./reports/2026-12-06-andrej-karpathy-map.html"
+ },
+ {
   "id": "note-01",
   "no": 1,
   "date": "2026-11-24",
