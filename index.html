@@ -204,7 +204,15 @@
   }
   .card::before { content: ''; position: absolute; top: -9px; left: 50%; width: 80px; height: 20px; transform: translateX(-50%) rotate(2deg); background: rgba(216,206,178,.78); }
   .card:nth-child(3n+1) { transform: rotate(-.5deg); } .card:nth-child(3n+2) { transform: rotate(.4deg); }
-  a.card:hover { transform: translateY(-4px) rotate(0); box-shadow: 0 1px 0 var(--edge), 0 26px 34px -22px rgba(35,36,31,.55); }
+  a.card:hover, .card.has-link:hover { transform: translateY(-4px) rotate(0); box-shadow: 0 1px 0 var(--edge), 0 26px 34px -22px rgba(35,36,31,.55); }
+  .card .cover { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+  .card .cover:focus-visible { outline: 2px solid var(--ribbon); outline-offset: 3px; }
+  .card .share { position: relative; z-index: 2; display: flex; align-items: center; gap: 6px; margin-top: 12px; padding: 6px 6px 6px 10px; background: rgba(255,255,255,.55); border: 1px dashed #B8AE92; border-radius: 6px; }
+  .card .share input { flex: 1 1 auto; min-width: 0; border: 0; background: transparent; font-family: var(--type); font-size: 11.5px; color: var(--graphite); padding: 2px 0; text-overflow: ellipsis; cursor: text; }
+  .card .share input:focus { outline: none; }
+  .card .share button { flex: none; font: inherit; font-size: 12.5px; cursor: pointer; border: 1px solid var(--forest); background: var(--forest); color: var(--cream); border-radius: 5px; padding: 4px 10px; transition: background-color .2s, color .2s; }
+  .card .share button:hover { background: transparent; color: var(--forest); }
+  .card .share button.done { background: var(--ribbon); border-color: var(--ribbon); color: var(--cream); }
   .card .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: var(--type); font-size: 12.5px; color: var(--muted); }
   .card h3 { font-family: var(--serif); font-weight: 700; font-size: 20px; line-height: 1.4; margin: 18px 0 8px; letter-spacing: -.01em; }
   .card p { margin: 0; font-size: 14px; color: var(--graphite); line-height: 28px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -390,6 +398,7 @@ const levelText = n => '●'.repeat(n) + '○'.repeat(3 - n);
 const pad = n => String(n || 0).padStart(2, '0');
 const dot = d => String(d || '').replace(/-/g, '.');
 const href = r => BASE === './' ? r.siteUrl : LIVE + r.siteUrl.replace(/^\.\//, '');
+const fileUrl = r => LIVE + r.siteUrl.replace(/^\.\//, '');   // 아카이브 화면 없이 노트 HTML 파일만 여는 주소
 const valid = data => Array.isArray(data) ? data.filter(r => r && typeof r.title === 'string' && /^\.\/reports\/[\w.-]+\.html$/.test(r.siteUrl || '')) : [];
 
 async function load() {
@@ -441,7 +450,8 @@ function render() {
     return;
   }
   let html = rows.map(r => `
-    <a class="card" href="${esc(href(r))}">
+    <article class="card has-link">
+      <a class="cover" href="${esc(href(r))}" aria-label="${esc(r.title)} 읽기"></a>
       <div class="top"><span>No.${pad(r.no)} · ${esc(dot(r.date))}</span><span class="stamp">${esc(r.category)}</span></div>
       <h3>${esc(r.title)}</h3>
       <p>${esc(r.subtitle)}</p>
@@ -450,7 +460,11 @@ function render() {
         <span>난이도 <span class="dots">${levelText(Math.min(3, Math.max(1, r.level || 2)))}</span>${r.minutes ? ` · ${esc(r.minutes)}분` : ''}</span>
         <span class="go">read →</span>
       </div>
-    </a>`).join('');
+      <div class="share">
+        <input type="text" readonly value="${esc(fileUrl(r))}" aria-label="${esc(r.title)} HTML 파일 링크">
+        <button type="button" data-copy="${esc(fileUrl(r))}">링크 복사</button>
+      </div>
+    </article>`).join('');
   // 아카이브가 아직 얇을 때: '전체' + 검색 없음이면 다음 장 자리를 빈 페이지로 보여 줌
   if (state.cat === '전체' && !q && rows.length < 3) {
     const next = Math.max(0, ...state.list.map(r => r.no || 0));
@@ -461,6 +475,22 @@ function render() {
   grid.innerHTML = html;
 }
 
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (e) {
+    const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {} t.remove(); return ok;
+  }
+}
+document.getElementById('grid').addEventListener('click', async e => {
+  const inp = e.target.closest('.share input'); if (inp) { inp.select(); return; }
+  const b = e.target.closest('.share button'); if (!b) return;
+  e.preventDefault();
+  const ok = await copyText(b.dataset.copy);
+  b.textContent = ok ? '복사됨 ✓' : '직접 복사해 주세요'; b.classList.toggle('done', ok);
+  if (!ok) b.previousElementSibling.select();
+  clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = '링크 복사'; b.classList.remove('done'); }, 1800);
+});
 document.getElementById('q').addEventListener('input', e => { state.q = e.target.value; render(); });
 document.getElementById('sort').addEventListener('change', e => { state.sort = e.target.value; render(); });
 load();
